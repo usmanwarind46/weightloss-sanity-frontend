@@ -25,12 +25,40 @@ const nextConfig = {
 
   async redirects() {
     return [
+      // trailingSlash:false strips the slash before redirects run, so sources
+      // and destinations must not end in "/"
       {
-        source: "/mounjaro/",
-        destination: "/weight-loss-treatments/mounjaro/",
+        source: "/mounjaro",
+        destination: "/weight-loss-treatments/mounjaro",
         permanent: true,
       },
       { source: "/home", destination: "/", permanent: true },
+      {
+        source: "/weight-loss",
+        destination: "/weight-loss-treatments",
+        permanent: true,
+      },
+      {
+        source: "/consultation",
+        destination: "/start-consultation",
+        permanent: true,
+      },
+      {
+        // old hard-coded copy of the Sanity post (file removed)
+        source:
+          "/guide/__why-weight-loss-injection-mounjaro-might-trigger-hair-loss-and-how-to-prevent-it",
+        destination:
+          "/guide/why-weight-loss-injection-mounjaro-might-trigger-hair-loss-and-how-to-prevent-it",
+        permanent: true,
+      },
+      {
+        // mistyped slug linked from a blog post
+        source:
+          "/guide/what-s-the-best-time-of-day-for-injecting-mounjaro-for-weight-loss",
+        destination:
+          "/guide/what-is-the-best-time-of-day-for-injecting-mounjaro-for-weight-loss",
+        permanent: true,
+      },
       {
         source:
           "/guide/retatrutide-pens-starting-dose-insights-from-clinical-trials-uk",

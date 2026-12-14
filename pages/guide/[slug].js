@@ -37,6 +37,12 @@ export async function getStaticProps({ params }) {
     slug: params.slug,
   });
 
+  // Unknown slug → real 404 (was crashing with a 500). revalidate so a post
+  // published later at this slug is picked up instead of staying 404.
+  if (!data) {
+    return { notFound: true, revalidate: 60 };
+  }
+
   const seoSettings = await sanityClient.fetch(SEO_QUERY);
   const siteSettings = await sanityClient.fetch(SITE_SETTINGS_QUERY);
 

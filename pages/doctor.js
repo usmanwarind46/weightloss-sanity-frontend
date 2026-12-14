@@ -195,7 +195,7 @@ const DoctorDetails = ({ seoSettings, siteSettings }) => {
             Your first step towards <br className="hidden md:block" />
             weight loss starts here
           </h2>
-          <Link href={"/consultation"} className="inline-block">
+          <Link href={"/start-consultation"} className="inline-block">
             <NextButton label={"Start Consultation"} />
           </Link>
           {/* <button className="bg-white px-8 py-3 rounded-full text-sm font-medium text-gray-800">
