@@ -354,7 +354,7 @@ function AboutClinic({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/about-clinic/`,
+    canonical: `${meta_url}/about-clinic`,
   });
 
   return (

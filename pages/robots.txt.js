@@ -8,7 +8,10 @@ export async function getServerSideProps({ res }) {
 
   const allowAll = seo?.allowAll ?? true;
 
-  const disallowPaths = seo?.disallowPaths || [];
+  // Sanity can store empty entries (e.g. [""]); an empty "Disallow:" line is noise.
+  const disallowPaths = (seo?.disallowPaths || [])
+    .map((path) => (typeof path === "string" ? path.trim() : ""))
+    .filter(Boolean);
 
   const sitemap = seo?.sitemapUrl || `${siteUrl}/sitemap.xml`;
 

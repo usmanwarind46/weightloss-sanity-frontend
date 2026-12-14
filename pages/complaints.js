@@ -38,7 +38,7 @@ export default function Complaints({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/complaints/`,
+    canonical: `${meta_url}/complaints`,
   });
 
   return (

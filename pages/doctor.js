@@ -22,7 +22,7 @@ export async function getStaticProps() {
 const DoctorDetails = ({ seoSettings, siteSettings }) => {
   const autoSchemas = generateSchema({
     globalSeo: seoSettings,
-    canonical: `${meta_url}/doctor/`,
+    canonical: `${meta_url}/doctor`,
   });
 
   return (

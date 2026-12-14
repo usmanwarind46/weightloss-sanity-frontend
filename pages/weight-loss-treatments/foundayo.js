@@ -678,7 +678,7 @@ export default function FoundayoProduct({
 
   const autoSchemas = generateSchema({
     globalSeo: seoSettings,
-    canonical: `${meta_url}/weight-loss-treatments/foundayo/`,
+    canonical: `${meta_url}/weight-loss-treatments/foundayo`,
     manualSchema: data?.seo?.schema,
   });
 
@@ -1110,7 +1110,7 @@ export default function FoundayoProduct({
               {mounjaroJourney?.heading}
             </h2>
 
-            <p className="text-gray-600 para-font space-y-4 reg-font mb-2 mt-4">
+            <div className="text-gray-600 para-font space-y-4 reg-font mb-2 mt-4">
               <PortableText
                 value={mounjaroJourney?.paragraph}
                 components={{
@@ -1128,7 +1128,7 @@ export default function FoundayoProduct({
                   },
                 }}
               />
-            </p>
+            </div>
           </div>
 
           {/* Content */}

@@ -38,7 +38,7 @@ export default function RefundsReturns({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/refunds-returns/`,
+    canonical: `${meta_url}/refunds-returns`,
   });
 
   return (

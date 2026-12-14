@@ -100,7 +100,7 @@ export default function FAQPage({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/frequently-asked-questions/`,
+    canonical: `${meta_url}/frequently-asked-questions`,
   });
 
   return (

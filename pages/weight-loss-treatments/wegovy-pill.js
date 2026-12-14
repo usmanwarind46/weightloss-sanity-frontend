@@ -371,7 +371,7 @@ export default function MounjaroProduct({
 
   const autoSchemas = generateSchema({
     globalSeo: seoSettings,
-    canonical: `${meta_url}/weight-loss-treatments/wegovy-pill/`,
+    canonical: `${meta_url}/weight-loss-treatments/wegovy-pill`,
     manualSchema: data?.seo?.schema,
   });
 
@@ -778,7 +778,7 @@ export default function MounjaroProduct({
               {mounjaroJourney?.heading}
             </h2>
 
-            <p className="text-gray-600 para-font space-y-4 reg-font mb-2 mt-4">
+            <div className="text-gray-600 para-font space-y-4 reg-font mb-2 mt-4">
               <PortableText
                 value={mounjaroJourney?.paragraph}
                 components={{
@@ -796,7 +796,7 @@ export default function MounjaroProduct({
                   },
                 }}
               />
-            </p>
+            </div>
           </div>
 
           {/* Content */}

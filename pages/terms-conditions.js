@@ -38,7 +38,7 @@ export default function TermsConditions({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/terms-conditions/`,
+    canonical: `${meta_url}/terms-conditions`,
   });
 
   return (

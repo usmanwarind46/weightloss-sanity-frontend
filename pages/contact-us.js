@@ -169,7 +169,7 @@ export default function ContactUs({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/contact-us/`,
+    canonical: `${meta_url}/contact-us`,
   });
   console.log(contactInfoSection, "contactInfoSection");
   return (
