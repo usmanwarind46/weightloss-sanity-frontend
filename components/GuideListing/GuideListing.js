@@ -15,7 +15,7 @@ import Link from "next/link";
 // they are real <a href> links so Google can crawl every post and category.
 
 export const PAGE_SIZE = 30;
-const LOAD_MORE_COUNT = 3;
+const LOAD_MORE_COUNT = 9;
 
 export function guideHref(categorySlug, page = 1) {
   const base = categorySlug ? `/guide/category/${categorySlug}` : "/guide";
