@@ -190,9 +190,9 @@ export default function GuidesSection({
             </h1>{" "}
           </div>
           {/* Filter tabs */}
-          <div className="flex justify-center mb-12">
+          <div className="mb-12 flex sm:justify-center">
             <div
-              className="flex items-center p-1 gap-0.5 rounded-2xl"
+              className="flex flex-nowrap items-center p-1 gap-0.5 rounded-2xl max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               style={{
                 background: "rgba(75, 95, 192, 0.07)",
                 border: "1px solid rgba(75, 95, 192, 0.12)",
@@ -201,8 +201,15 @@ export default function GuidesSection({
               {categoryTabs.map((cat) => (
                 <button
                   key={cat}
-                  onClick={() => handleCategoryChange(cat)}
-                  className="relative px-4 sm:px-5 py-2 rounded-xl text-sm transition-all duration-200 cursor-pointer"
+                  onClick={(e) => {
+                    handleCategoryChange(cat);
+                    e.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }}
+                  className="relative px-2.5 sm:px-5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-200 cursor-pointer"
                 >
                   {active === cat && (
                     <motion.div
