@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { sanityImg } from "../../lib/sanityImageUrl";
 import Link from "next/link";
 import { FaTags } from "react-icons/fa6";
 import { IoIosArrowForward } from "react-icons/io";
@@ -19,7 +20,7 @@ export default function RelatedGuides({ posts = [] }) {
             <Link href={`/guide/${post.slug}`}>
               <div className="relative w-full h-[195px] sm:h-[220px] rounded-2xl overflow-hidden mb-4 bg-gray-100">
                 <Image
-                  src={post.image || "/Images/placeholder.jpg"}
+                  src={sanityImg(post.image, 1000) || "/Images/placeholder.jpg"}
                   alt={post.imageAlt || post.title}
                   fill
                   className="object-cover object-center group-hover:scale-[1.05] transition-transform duration-500 ease-out"

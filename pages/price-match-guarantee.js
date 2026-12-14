@@ -38,7 +38,7 @@ export default function PriceMatchSection({ seoSettings, data, siteSettings }) {
   const autoSchemas = generateSchema({
     data,
     globalSeo: seoSettings,
-    canonical: `${meta_url}/price-match-quarantee`,
+    canonical: `${meta_url}/price-match-guarantee`,
   });
 
   return (
@@ -46,7 +46,7 @@ export default function PriceMatchSection({ seoSettings, data, siteSettings }) {
       <MetaLayout
         seo={data?.seo}
         globalSeo={seoSettings}
-        canonical={`${meta_url}/price-match-quarantee`}
+        canonical={`${meta_url}/price-match-guarantee`}
         autoSchemas={autoSchemas}
       />
       <Header data={siteSettings} />

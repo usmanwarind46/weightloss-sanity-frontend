@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
+import { sanityImg } from "../../lib/sanityImageUrl";
 import { Footer } from "../Footer";
 import { Header } from "../Header";
 import { IoIosArrowForward } from "react-icons/io";
@@ -76,7 +77,7 @@ const GuideCard = ({ guide, i }) => (
     <Link href={`/guide/${guide.slug}`}>
       <div className="relative w-full h-[195px] sm:h-[220px] rounded-2xl overflow-hidden mb-4 bg-gray-100">
         <Image
-          src={guide.image || "/Images/placeholder.jpg"}
+          src={sanityImg(guide.image, 1000) || "/Images/placeholder.jpg"}
           alt={guide.title}
           fill
           className="object-cover object-center group-hover:scale-[1.05] transition-transform duration-500 ease-out"

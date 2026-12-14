@@ -12,6 +12,7 @@ import { generateSchema } from "../../lib/schemaGenerator";
 import { meta_url } from "../../config/constants";
 import MetaLayout from "../../Meta/MetaLayout";
 import Image from "next/image";
+import { sanityImg, sanitySrcSet } from "../../lib/sanityImageUrl";
 import useEmblaCarousel from "embla-carousel-react";
 import AutoScroll from "embla-carousel-auto-scroll";
 import { useCallback, useRef } from "react";
@@ -147,7 +148,7 @@ function RelatedPostsSlider({ posts }) {
               >
                 <div className="relative w-full h-[200px] sm:h-[220px] rounded-2xl overflow-hidden bg-gray-100 mb-4">
                   <Image
-                    src={post.image || "/Images/placeholder.jpg"}
+                    src={sanityImg(post.image, 1000) || "/Images/placeholder.jpg"}
                     alt={post.imageAlt || post.title || "Related article"}
                     fill
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -211,7 +212,9 @@ export default function BlogPage({ data, seoSettings, siteSettings }) {
         {/* ── HERO ── */}
         <div className="relative h-[60vh] min-h-[420px] max-h-[640px] overflow-hidden">
           <img
-            src={data?.image}
+            src={sanityImg(data?.image, 2000)}
+            srcSet={sanitySrcSet(data?.image, [800, 1200, 1600, 2000, 2560, 3000])}
+            sizes="(max-width: 1023px) 1100px, 100vw"
             alt={data.imageAlt || data.title}
             className="w-full h-full object-cover"
           />

@@ -138,6 +138,39 @@ export async function getServerSideProps({ res }) {
           .join("");
 
   // ─────────────────────────────
+  // 🔹 AUTHOR / EXPERT PROFILES + /doctor
+  // ─────────────────────────────
+  const profiles = await sanityClient.fetch(`
+    *[_type in ["author", "expert"] && defined(slug.current)]{
+      _type,
+      "slug": slug.current,
+      _updatedAt
+    }
+  `);
+
+  const profileUrls =
+    seo?.defaultNoIndex === true
+      ? ""
+      : [
+          ...profiles.map((p) => ({
+            loc: `${normalizedBaseUrl}/${p._type}/${p.slug}`,
+            lastmod: p._updatedAt,
+          })),
+          { loc: `${normalizedBaseUrl}/doctor` },
+        ]
+          .map(
+            (p) => `
+      <url>
+        <loc>${p.loc}</loc>
+        ${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+      </url>
+    `,
+          )
+          .join("");
+
+  // ─────────────────────────────
   // 🔹 CUSTOM ROUTES FROM SANITY
   // ─────────────────────────────
   const customRoutes = (seo?.sitemapCustomRoutes || [])
@@ -163,6 +196,7 @@ export async function getServerSideProps({ res }) {
     ${pageUrls}
     ${postUrls}
     ${categoryUrls}
+    ${profileUrls}
     ${customRoutes}
   </urlset>`;
 
