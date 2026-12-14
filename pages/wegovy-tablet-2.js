@@ -371,7 +371,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
               <div className="soft-shadow relative overflow-hidden rounded-[2.4rem] border border-white bg-white p-4">
                 <div className="relative min-h-[360px] overflow-hidden rounded-[1.9rem] bg-[#EEF4FF]">
                   <img
-                    src="/Images/hero-man-drinking-water.png"
+                    src="/Images/hero-man-drinking-water.jpg"
                     alt="Person drinking water for healthy lifestyle"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
@@ -386,7 +386,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
                     <div className="flex items-center gap-4">
                       <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#EEF4FF]">
                         <img
-                          src="/Images/wegovy-pack.png"
+                          src="/Images/wegovy-pack.jpg"
                           alt="Wegovy oral GLP-1 tablets pack"
                           className="h-16 w-16 object-contain"
                         />
@@ -610,7 +610,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
                   </div>
 
                   <img
-                    src="/Images/wegovy-bottle.png"
+                    src="/Images/wegovy-bottle.jpg"
                     alt="Wegovy oral GLP-1 tablet bottle"
                     className="relative z-10 h-72 w-72 object-contain drop-shadow-2xl"
                   />
@@ -686,7 +686,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
 
             <div className="relative overflow-hidden rounded-[2.5rem] bg-[#EEF4FF] p-4">
               <img
-                src="/Images/tablets-hand.png"
+                src="/Images/tablets-hand.jpg"
                 alt="Oral tablets in hand"
                 className="h-[460px] w-full rounded-[2rem] object-cover"
               />
@@ -854,7 +854,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
             <div className="grid grid-cols-2 gap-4">
               <div className="flex min-h-[240px] items-center justify-center rounded-[2rem] bg-[#EAF4FF] p-8">
                 <img
-                  src="/Images/wegovy-pack.png"
+                  src="/Images/wegovy-pack.jpg"
                   alt="Wegovy pack"
                   className="h-48 w-48 object-contain drop-shadow-xl"
                 />
@@ -862,7 +862,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
 
               <div className="row-span-2 overflow-hidden rounded-[2rem]">
                 <img
-                  src="/Images/doctor-consultation.png"
+                  src="/Images/doctor-consultation.jpg"
                   alt="Clinician consultation"
                   className="h-full min-h-[500px] w-full object-cover"
                 />
@@ -870,7 +870,7 @@ export default function WegovyLandingPage({ seoSettings, data, siteSettings }) {
 
               <div className="flex min-h-[240px] items-center justify-center rounded-[2rem] bg-[#EEF4FF] p-8">
                 <img
-                  src="/Images/wegovy-bottle.png"
+                  src="/Images/wegovy-bottle.jpg"
                   alt="Wegovy bottle"
                   className="h-48 w-48 object-contain drop-shadow-xl"
                 />

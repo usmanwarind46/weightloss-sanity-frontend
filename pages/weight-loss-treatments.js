@@ -648,7 +648,7 @@ const WeightLossTreatments = ({ data, seoSettings, siteSettings }) => {
             </div>
             <div className="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden md:hidden">
               <Image
-                src="/Images/manjaro-bg-mobile.png"
+                src="/Images/manjaro-bg-mobile-v2.jpg"
                 alt="Person holding Mounjaro injection pen"
                 fill
                 className="object-cover object-top"

@@ -200,6 +200,11 @@ export default function BlogPage({ data, seoSettings, siteSettings }) {
         globalSeo={seoSettings}
         canonical={`${meta_url}/guide/${data?.slug?.current}`}
         autoSchemas={autoSchemas}
+        fallbackOgImage={
+          data?.image
+            ? `${data.image}?w=1200&h=630&fit=crop&fm=jpg&q=80`
+            : undefined
+        }
       />
       <Header data={siteSettings} />
       <div className="bg-white mb-15">
@@ -224,14 +229,26 @@ export default function BlogPage({ data, seoSettings, siteSettings }) {
               <div className="max-w-5xl">
                 {/* CATEGORY + DATE */}
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-xs font-semibold tracking-widest uppercase text-white/70 editorial-body">
+                  <Link
+                    href="/guide"
+                    className="text-xs font-semibold tracking-widest uppercase text-white/70 editorial-body"
+                  >
                     Guide
-                  </span>
+                  </Link>
                   <span className="text-white/40">·</span>
 
-                  <span className="text-xs text-white/70 editorial-body">
-                    {data?.categories?.[0]?.title}
-                  </span>
+                  {data?.categories?.[0]?.slug?.current ? (
+                    <Link
+                      href={`/guide/category/${data.categories[0].slug.current}`}
+                      className="text-xs text-white/70 editorial-body"
+                    >
+                      {data.categories[0].title}
+                    </Link>
+                  ) : (
+                    <span className="text-xs text-white/70 editorial-body">
+                      {data?.categories?.[0]?.title}
+                    </span>
+                  )}
 
                 </div>
 

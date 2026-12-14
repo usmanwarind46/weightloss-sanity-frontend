@@ -112,6 +112,32 @@ export async function getServerSideProps({ res }) {
     .join("");
 
   // ─────────────────────────────
+  // 🔹 GUIDE CATEGORY PAGES (/guide/category/<slug>)
+  // ─────────────────────────────
+  const categories = await sanityClient.fetch(`
+    *[_type == "category" && defined(slug.current)]{
+      "slug": slug.current,
+      "updatedAt": *[_type == "post" && references(^._id)] | order(_updatedAt desc)[0]._updatedAt
+    }
+  `);
+
+  const categoryUrls =
+    seo?.defaultNoIndex === true
+      ? ""
+      : categories
+          .map(
+            (cat) => `
+      <url>
+        <loc>${normalizedBaseUrl}/guide/category/${cat.slug}</loc>
+        ${cat.updatedAt ? `<lastmod>${cat.updatedAt}</lastmod>` : ""}
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+      </url>
+    `,
+          )
+          .join("");
+
+  // ─────────────────────────────
   // 🔹 CUSTOM ROUTES FROM SANITY
   // ─────────────────────────────
   const customRoutes = (seo?.sitemapCustomRoutes || [])
@@ -136,6 +162,7 @@ export async function getServerSideProps({ res }) {
   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     ${pageUrls}
     ${postUrls}
+    ${categoryUrls}
     ${customRoutes}
   </urlset>`;
 

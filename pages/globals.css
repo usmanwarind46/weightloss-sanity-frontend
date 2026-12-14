@@ -245,7 +245,7 @@ body {
   padding-bottom: 20px;
 }
 .cta-bg {
-  background-image: url("../public/Images/MedicalConsultation.png");
+  background-image: url("../public/Images/MedicalConsultation.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -961,7 +961,7 @@ body {
 }
 
 .top-bg {
-  background-image: url("../public/Images/about-top-bg.png");
+  background-image: url("../public/Images/about-top-bg.jpg");
   background-repeat: no-repeat;
   background-size: 160% 100%;
   background-position: center;
@@ -988,7 +988,7 @@ body {
 }
 
 .wegovyInjection-bg {
-  background-image: url("../public/Images/wegovy-side-img.png");
+  background-image: url("../public/Images/wegovy-side-img.jpg");
 
   background-repeat: no-repeat;
   background-size: cover;
@@ -997,7 +997,7 @@ body {
 
 @media (min-width: 768px) {
   .ourClinic-bg {
-    background-image: url("../public/Images/OurClinical-bg.png");
+    background-image: url("../public/Images/OurClinical-bg.jpg");
     background-position: top center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -1019,11 +1019,11 @@ body {
 
 @media (min-width: 768px) {
   .doctor-bg {
-    background-image: url("../public/Images/about-side-img.png");
+    background-image: url("../public/Images/about-side-img.jpg");
   }
 }
 .myths-bg {
-  background-image: url("../public/Images/manjaro-bg.png");
+  background-image: url("../public/Images/manjaro-bg-v2.jpg");
   background-position: center right;
   background-repeat: no-repeat;
   background-size: cover;

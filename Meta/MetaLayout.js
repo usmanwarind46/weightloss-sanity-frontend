@@ -13,6 +13,9 @@ export default function MetaLayout({
   canonical,
 
   autoSchemas,
+
+  // 🔹 PAGE-LEVEL OG IMAGE FALLBACK (e.g. a blog's featured image)
+  fallbackOgImage,
 }) {
   // ─────────────────────────────────────
   // 🔹 FALLBACK (YOUR ORIGINAL DEFAULTS)
@@ -72,10 +75,13 @@ export default function MetaLayout({
 
   const ogDescription = seo?.ogDescription ?? description;
 
+  // og:image must be an absolute URL for Facebook/LinkedIn/WhatsApp
+  const siteOrigin = (globalSeo?.siteUrl || "https://www.onlineweightlossclinic.co.uk").replace(/\/$/, "");
   const ogImage =
     seo?.ogImage?.asset?.url ??
+    fallbackOgImage ??
     globalSeo?.defaultOgImage?.asset?.url ??
-    "/Images/og-default.webp";
+    `${siteOrigin}/Images/og-default.jpg`;
 
   const ogUrl = finalCanonical;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import NextButton from "./ui/NextButton";
@@ -33,10 +34,6 @@ export function HeroTwo({ ctaLink = "/weight-loss-treatments" }) {
 
     return () => window.clearInterval(timer);
   }, []);
-
-  const handleTreatmentClick = () => {
-    window.location.href = ctaLink;
-  };
 
   const handleEligibilityClick = () => {
     window.location.href = "/start-consultation";
@@ -219,12 +216,10 @@ export function HeroTwo({ ctaLink = "/weight-loss-treatments" }) {
 
             {/* CTA */}
             <div className="flex w-full flex-col gap-3 whitespace-nowrap pt-4 lg:grid lg:grid-cols-2 lg:pt-5 lg:[&_button]:px-4 min-[1440px]:[&_button]:px-8">
-              <div className="w-full">
-                <NextButton
-                  label="View Treatments"
-                  onClick={handleTreatmentClick}
-                />
-              </div>
+              {/* real link (crawlable); looks the same as before */}
+              <Link href={ctaLink} className="block w-full">
+                <NextButton label="View Treatments" type="button" />
+              </Link>
 
               <button
                 type="button"

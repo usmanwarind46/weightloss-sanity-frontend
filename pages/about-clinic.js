@@ -420,9 +420,10 @@ function AboutClinic({ seoSettings, data, siteSettings }) {
       <section className="bg-white text-gray-800">
         {/* Hero Text */}
         <div className="container py-10 md:py-30 text-left sm:text-center">
-          <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-6 leading-tight">
+          {/* h2: the page already has its H1 in the hero above */}
+          <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-6 leading-tight">
             {trustSection?.topHeading}
-          </h1>
+          </h2>
           <p className="text-gray-600 text-md  leading-relaxed mb-5 para-font">
             {trustSection?.topParagraph1}
           </p>
